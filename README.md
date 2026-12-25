@@ -2,7 +2,7 @@
 
 A research agent that answers only from the passages it retrieved, and a second agent whose only job is to catch the first one making things up.
 
-**Live:** _deployed link goes here once Vercel finishes building_
+**Live:** https://crosscheck-iota-lac.vercel.app
 
 Ask it something. Then press **Try to break it**, which plants a false claim in agent 1's draft and shows the auditor catching it.
 
@@ -48,7 +48,27 @@ BASE_URL=https://crosscheck-eta.vercel.app EVAL_TOKEN=... node eval/run.mjs
 
 ## Test output
 
-See `eval/last-run.txt`, produced by the command above against the deployed URL.
+Two layers, because they fail for different reasons.
+
+**Keyless unit tests** (`node eval/unit.mjs`) cover the two pieces that must not depend on a model's opinion:
+
+```
+PASS  verbatim span is found
+PASS  punctuation and case do not defeat it
+PASS  span crossing a sentence break is found
+PASS  invented figure is rejected
+PASS  real words, wrong order is rejected
+PASS  empty quote is rejected
+PASS  quote longer than the passage is rejected
+PASS  all supported is verified
+PASS  one unsupported refuses the whole answer
+PASS  partial is surfaced, not hidden
+PASS  no claims refuses
+
+11/11 passed
+```
+
+**Live evaluation** (`node eval/run.mjs` against the deployed URL) is the one that matters: ten questions, four of which the corpus cannot answer, plus the two red-team injections. Results land in `eval/last-run.txt`.
 
 ## Limits, stated plainly
 
