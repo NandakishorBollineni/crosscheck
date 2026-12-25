@@ -100,7 +100,7 @@ export async function POST(req) {
 
   try {
     const { pages, retrievalMs } = await retrieve(question);
-    const { passages, coverage, missingTerms } = buildPassages(question, pages);
+    const { passages, coverage, missingTerms } = buildPassages(question, pages, { limit: 8 });
     trace.retrievalMs = retrievalMs;
     trace.coverage = coverage;
     trace.missingTerms = missingTerms;
