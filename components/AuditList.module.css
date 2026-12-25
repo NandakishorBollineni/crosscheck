@@ -1,0 +1,101 @@
+.section {
+  margin-top: 38px;
+}
+
+.heading {
+  margin-bottom: 18px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.claimRow {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.claim {
+  margin: 0;
+  font-size: 16px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.badge {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.supported {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.partial {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.unsupported {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.reason {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.check {
+  color: #9aa1ab;
+}
+
+.planted {
+  color: var(--red);
+}
+
+@media (max-width: 640px) {
+  .claimRow {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .badge {
+    order: -1;
+  }
+}
