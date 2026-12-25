@@ -99,9 +99,13 @@ export async function POST(req) {
   };
 
   try {
-    const { pages, retrievalMs } = await retrieve(question);
+    const { pages, retrievalMs, searchQuery, rewrite } = await retrieve(question);
     const { passages, coverage, missingTerms } = buildPassages(question, pages, { limit: 8 });
     trace.retrievalMs = retrievalMs;
+    trace.searchQuery = searchQuery;
+    trace.modelCalls += 1;
+    trace.promptTokens += rewrite.promptTokens;
+    trace.outputTokens += rewrite.outputTokens;
     trace.coverage = coverage;
     trace.missingTerms = missingTerms;
     trace.passages = passages.map(({ id, title, url, text, score }) => ({ id, title, url, text, score }));
