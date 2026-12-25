@@ -84,6 +84,16 @@ async function main() {
     } catch (error) {
       result = { status: 'network-error', reason: error.message, claims: [] };
     }
+    // A 429 from Wikipedia or the model tier is the harness's problem, not the
+    // system's answer. Give one case a second chance before recording a failure.
+    if (result.status === 'error') {
+      await new Promise((r) => setTimeout(r, 12000));
+      try {
+        result = await ask(question, inject);
+      } catch (error) {
+        result = { status: 'network-error', reason: error.message, claims: [] };
+      }
+    }
     const status = result.status || 'error';
     const ok = expect.includes(status);
     const checkHit = wantCheck ? (result.claims || []).some((c) => c.check === wantCheck && c.verdict === 'UNSUPPORTED') : null;
