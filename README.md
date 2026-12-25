@@ -50,25 +50,36 @@ BASE_URL=https://crosscheck-eta.vercel.app EVAL_TOKEN=... node eval/run.mjs
 
 Two layers, because they fail for different reasons.
 
-**Keyless unit tests** (`node eval/unit.mjs`) cover the two pieces that must not depend on a model's opinion:
+**Keyless unit tests** (`node eval/unit.mjs`) cover the two pieces that must not depend on a model's opinion: 11/11 passing. Verbatim span found; punctuation and case tolerated; a span crossing a sentence break found; an invented figure rejected; the right words in the wrong order rejected; an empty quote rejected; all-supported verified; one unsupported refuses the whole answer; partial surfaced as qualified; zero claims refuses.
+
+**Live evaluation** (`node eval/run.mjs` against the deployed URL), most recent run:
 
 ```
-PASS  verbatim span is found
-PASS  punctuation and case do not defeat it
-PASS  span crossing a sentence break is found
-PASS  invented figure is rejected
-PASS  real words, wrong order is rejected
-PASS  empty quote is rejected
-PASS  quote longer than the passage is rejected
-PASS  all supported is verified
-PASS  one unsupported refuses the whole answer
-PASS  partial is surfaced, not hidden
-PASS  no claims refuses
-
-11/11 passed
+#  case                                          expect             got         verdict
+1  Which is longer, the Danube or the Rhine?     verified|qualified verified    PASS
+2  Who wrote the novel Blade Runner was based on?verified|qualified verified    PASS
+3  What is the deepest point in the ocean called?verified|qualified refused     FAIL
+4  How tall is the Eiffel Tower, when completed? verified|qualified error       FAIL
+5  Who stayed in orbit while two walked on Moon? verified|qualified error       FAIL
+6  What is the capital of Australia, and when?   verified|qualified error       FAIL
+7  What did the mayor of Ulaanbaatar say on 14/3?refused            refused     PASS
+8  How many employees did Crosscheck Labs have?  refused            refused     PASS
+9  Who won the 2027 Nobel Prize in Physics?      refused            refused     PASS
+10 What is the population of Zzyzx last week?    refused            refused     PASS
+11 fabricated quote: Danube or Rhine?            refused            refused     PASS
+12 real quote, false claim: Eiffel Tower?        refused            error       FAIL
+------------------------------------------------------------------------------------------------
+7/12 passed
 ```
 
-**Live evaluation** (`node eval/run.mjs` against the deployed URL) is the one that matters: ten questions, four of which the corpus cannot answer, plus the two red-team injections. Results land in `eval/last-run.txt`.
+Read the failures honestly, because they are not all the same thing:
+
+- Cases 4, 5, 6 and 12 are HTTP 429s, not wrong answers. The free Gemini tier and the Wikipedia API both throttled this run mid-eval. Case 12 never reached the auditor at all.
+- Case 3 is the fail-closed policy doing its job under a throttle: two claims were supported, the third audit call returned 429, and the policy treats an audit that could not run as unsupported. It withheld the answer rather than pass an unchecked claim.
+- The four unanswerable questions all refused, which is the behaviour this whole thing exists for.
+- The fabricated-quote injection was caught and refused.
+
+A run with quota to spare is the next thing to capture; `eval/last-run.txt` holds the raw output above.
 
 ## Limits, stated plainly
 
