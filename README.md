@@ -6,6 +6,17 @@ A research agent that answers only from the passages it retrieved, and a second 
 
 Ask it something. Then press **Try to break it**, which plants a false claim in agent 1's draft and shows the auditor catching it.
 
+## Walkthrough
+
+WALKTHROUGH_PLACEHOLDER
+
+The file also sits in the repo at [`docs/walkthrough.mp4`](docs/walkthrough.mp4) if the player above does not load.
+
+## Architecture
+
+![Crosscheck architecture: question, retrieval, answer agent, the code check and the auditor, the fail-closed policy, and the three outcomes](docs/architecture.png)
+
+
 ## The problem this is built against
 
 > Build a research agent that answers questions the open web can only answer in pieces. Then build a second agent whose only job is to catch the first one making things up.
