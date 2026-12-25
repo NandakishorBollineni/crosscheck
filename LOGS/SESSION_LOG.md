@@ -53,3 +53,15 @@ Audit calls run in parallel rather than in a loop; six sequential model calls wo
 - A second corpus (arXiv or a docs site) so "the open web answers this in pieces" is not just Wikipedia's pieces.
 - Cache retrieval per question, so the same question costs one model call instead of seven.
 - Store every refused answer with its failing claim. The refusals are the most informative data this thing produces.
+
+---
+
+**8. The interface was wrong, and that came back as feedback.**
+
+The first build was one dense page: input, answer, a table, a source list, all crammed into a single column. It answered correctly and read like a debug view. Rewritten as a product surface: masthead, one hero line, one field, one primary action, then the answer as the main object with the audit and the evidence living inside it rather than beside it. Split into components with their own stylesheets, and checked at 1440 and 390 wide with screenshots before calling it done.
+
+The lesson I would write down for myself: correctness is not the deliverable. A verifier nobody wants to look at does not get used, and the refusal is the most important screen in the product, so it should be the calmest one, not the loudest.
+
+**9. Two retrieval bugs found by the eval, not by reading the code.**
+
+Wikipedia's extracts endpoint returns one page per request unless you ask for intros, so multi-hop questions were quietly being answered from a single article. And a question phrased the way a person speaks ("who stayed in orbit while the first two astronauts walked on the Moon") matches the wrong mission, so the question is now rewritten into a search query first. Both are retrieval-side. The audit did not change.
