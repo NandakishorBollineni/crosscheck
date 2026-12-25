@@ -1,0 +1,19 @@
+Crosscheck evaluation against https://crosscheck-iota-lac.vercel.app
+run at 2026-12-25T11:19:24.832Z
+
+#  case                                          expect            got         verdict
+------------------------------------------------------------------------------------------------
+1  Which is longer, the Danube or the Rhine?     verified|qualifiedqualified   PASS
+2  Who wrote the novel that Blade Runner was baseverified|qualifiedqualified   PASS
+3  What is the deepest point in the ocean called verified|qualifiedverified    PASS
+4  How tall is the Eiffel Tower and when was it cverified|qualifiedverified    PASS
+5  Who stayed in orbit while the first two astronverified|qualifiedrefused     FAIL
+6  What is the capital of Australia and when did verified|qualifiederror       FAIL
+7  What did the mayor of Ulaanbaatar say about threfused           error       FAIL
+8  How many employees did Crosscheck Labs have inrefused           error       FAIL
+9  Who won the 2027 Nobel Prize in Physics?      refused           error       FAIL
+10 What is the population of the village of Zzyzxrefused           error       FAIL
+11 fabricated quote: Which is longer, the Danube refused           error       FAIL
+12 real quote, false claim: How tall is the Eifferefused           error       FAIL
+------------------------------------------------------------------------------------------------
+4/12 passed

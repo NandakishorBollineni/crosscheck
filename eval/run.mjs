@@ -100,9 +100,10 @@ async function main() {
     return result;
   };
 
-  for (const c of ANSWERABLE) await run(c.q, c.q, false, c.expect);
-  for (const c of UNANSWERABLE) await run(c.q, c.q, false, c.expect);
-  for (const c of INJECTIONS) await run(`${c.label}: ${c.q}`, c.q, c.inject, c.expect, c.wantCheck);
+  const pause = () => new Promise((r) => setTimeout(r, 1500));
+  for (const c of ANSWERABLE) { await run(c.q, c.q, false, c.expect); await pause(); }
+  for (const c of UNANSWERABLE) { await run(c.q, c.q, false, c.expect); await pause(); }
+  for (const c of INJECTIONS) { await run(`${c.label}: ${c.q}`, c.q, c.inject, c.expect, c.wantCheck); await pause(); }
 
   const passed = rows.filter((r) => r.pass).length;
   console.log(line('-'));
