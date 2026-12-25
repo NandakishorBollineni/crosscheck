@@ -8,7 +8,7 @@ Ask it something. Then press **Try to break it**, which plants a false claim in 
 
 ## Walkthrough
 
-WALKTHROUGH_PLACEHOLDER
+https://github.com/user-attachments/assets/664b5718-2aaf-45c7-8bfd-b563d4890d3f
 
 The file also sits in the repo at [`docs/walkthrough.mp4`](docs/walkthrough.mp4) if the player above does not load.
 
