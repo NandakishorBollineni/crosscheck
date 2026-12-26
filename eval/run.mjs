@@ -1,3 +1,8 @@
+// Copyright (c) 2026 Bollineni Nanda Kishor. All rights reserved.
+// No permission is granted to copy, modify, distribute or use this file, in
+// whole or in part, without prior written permission from the copyright holder.
+// Contact: kishorboll2004@gmail.com
+
 // The tests that matter for this problem are not "does it answer". They are:
 // does it abstain when the corpus cannot answer, and does the auditor catch a
 // claim that agent 1 should never have made.

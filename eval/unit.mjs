@@ -1,3 +1,8 @@
+// Copyright (c) 2026 Bollineni Nanda Kishor. All rights reserved.
+// No permission is granted to copy, modify, distribute or use this file, in
+// whole or in part, without prior written permission from the copyright holder.
+// Contact: kishorboll2004@gmail.com
+
 // Unit tests for the parts that must not depend on a model's opinion:
 // does the quoted span actually exist in the passage, and does the policy fail
 // closed. These run with no API key and no network.

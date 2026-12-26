@@ -1,3 +1,8 @@
+// Copyright (c) 2026 Bollineni Nanda Kishor. All rights reserved.
+// No permission is granted to copy, modify, distribute or use this file, in
+// whole or in part, without prior written permission from the copyright holder.
+// Contact: kishorboll2004@gmail.com
+
 import { retrieve } from '../../../lib/wiki';
 import { buildPassages } from '../../../lib/passages';
 import { answerQuestion, runVerification, REFUSAL_TEXT, ABSTAIN_TEXT } from '../../../lib/agents';
