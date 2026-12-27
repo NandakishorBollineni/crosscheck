@@ -53,6 +53,10 @@ A keyless unit suite covers the two pieces that must not depend on a model's opi
 - Claim extraction is a model output, so a claim that quietly merges two passages can pass as supported by the one it cites.
 - The per-visitor cap is in memory, so it resets when a serverless instance recycles. It protects a free model quota; it is not access control.
 
+## Screenshot
+
+![The Crosscheck home page: a question box, sample questions, and the Try to break it mode that plants a false claim.](docs/screenshot.png)
+
 ## Source and licence
 
 This repository is the public overview of the project: description, demo, walkthrough video and licence. The source code is private.
